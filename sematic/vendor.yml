@@ -1,0 +1,65 @@
+entity_name: Vendor
+description: A supplier or manufacturing partner that provides products and commercial quotes.
+physical_table: vendors
+primary_key: id
+
+relationships:
+  - name: quote_sheets
+    target_entity: QuoteSheet
+    type: one_to_many
+    foreign_key: quote_sheets.vendor_id
+    target_key: vendors.id
+    description: A vendor can submit multiple quote sheets.
+
+dimensions:
+  - name: code
+    column: code
+    type: string
+    description: Unique vendor business code.
+  - name: name
+    column: name
+    type: string
+    description: Legal or trading name of the vendor.
+  - name: contact_name
+    column: contact_name
+    type: string
+    description: Primary commercial contact.
+  - name: email
+    column: email
+    type: string
+    description: Primary vendor email address.
+  - name: phone
+    column: phone
+    type: string
+    description: Primary vendor phone number.
+  - name: address
+    column: address
+    type: string
+    description: Vendor facility or office address.
+  - name: country
+    column: country
+    type: string
+    description: Vendor country of operation.
+  - name: payment_terms
+    column: payment_terms
+    type: string
+    description: Default commercial payment terms.
+  - name: status
+    column: status
+    type: string
+    description: Vendor lifecycle state.
+
+measures: []
+
+aliases:
+  - vendor
+  - supplier
+  - factory
+  - manufacturer
+  - sourcing partner
+
+business_glossary:
+  vendor: External supplier or manufacturing partner.
+  payment terms: Agreed timing and conditions for paying the vendor.
+  inactive vendor: A vendor not currently available for new business.
+

@@ -1,0 +1,72 @@
+entity_name: Product
+description: A style-level retail product planned within a season before it is split into color and size SKUs.
+physical_table: products
+primary_key: id
+
+relationships:
+  - name: season
+    target_entity: Season
+    type: many_to_one
+    foreign_key: season_id
+    target_key: seasons.id
+    description: Each product belongs to one season.
+  - name: color_skus
+    target_entity: Color-SKU
+    type: one_to_many
+    foreign_key: color_skus.product_id
+    target_key: products.id
+    description: A product can have multiple color and size variants.
+
+dimensions:
+  - name: style_number
+    column: style_number
+    type: string
+    description: Style identifier, unique within a season.
+  - name: name
+    column: name
+    type: string
+    description: Product or style name.
+  - name: brand
+    column: brand
+    type: string
+    description: Brand associated with the product.
+  - name: description
+    column: description
+    type: string
+    description: Product design and assortment description.
+  - name: category
+    column: category
+    type: string
+    description: Merchandise category.
+  - name: gender
+    column: gender
+    type: string
+    description: Intended gender or customer segment.
+  - name: launch_date
+    column: launch_date
+    type: date
+    description: Planned product launch date.
+  - name: status
+    column: status
+    type: string
+    description: Product lifecycle state.
+
+measures:
+  - name: target_cost
+    column: target_cost
+    type: currency
+    aggregation: average
+    description: Planned target cost per product.
+
+aliases:
+  - product
+  - style
+  - product style
+  - article
+  - model
+
+business_glossary:
+  style number: Identifier for a product style across its color and size variants.
+  target cost: Planned cost target used during product development.
+  product lifecycle: The progression from draft through development and approval.
+

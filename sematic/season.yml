@@ -1,0 +1,61 @@
+entity_name: Season
+description: A retail product assortment and planning cycle, such as Spring/Summer or Fall/Winter.
+physical_table: seasons
+primary_key: id
+
+relationships:
+  - name: products
+    target_entity: Product
+    type: one_to_many
+    foreign_key: products.season_id
+    target_key: seasons.id
+    description: A season contains the products planned for that assortment.
+
+dimensions:
+  - name: code
+    column: code
+    type: string
+    description: Unique business code for the season.
+  - name: name
+    column: name
+    type: string
+    description: Display name of the season.
+  - name: season_year
+    column: season_year
+    type: integer
+    description: Calendar year associated with the season.
+  - name: season_type
+    column: season_type
+    type: string
+    description: Seasonal cycle classification, such as spring_summer or fall_winter.
+  - name: owner_name
+    column: owner_name
+    type: string
+    description: Person responsible for the season.
+  - name: starts_on
+    column: starts_on
+    type: date
+    description: Start date of the season.
+  - name: ends_on
+    column: ends_on
+    type: date
+    description: End date of the season.
+  - name: status
+    column: status
+    type: string
+    description: Season lifecycle state.
+
+measures: []
+
+aliases:
+  - season
+  - collection
+  - assortment
+  - selling season
+  - product season
+
+business_glossary:
+  season: A defined retail planning period used to group products.
+  season type: The commercial cycle classification for a season.
+  active season: A season currently being planned or sold.
+

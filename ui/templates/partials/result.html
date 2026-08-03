@@ -1,0 +1,54 @@
+{% if result is none %}
+  <div class="empty-state">Your query results will appear here.</div>
+{% elif result.error %}
+  <div class="panel error" role="alert">
+    <h2>Unable to run query</h2>
+    <p>{{ result.error }}</p>
+    {% if result.sql %}
+      <details open>
+        <summary>SQL Query</summary>
+        <pre><code>{{ result.sql }}</code></pre>
+      </details>
+    {% endif %}
+    {% if result.elapsed_ms is not none %}
+      <p class="result-meta">Time taken: <strong>{{ "%.1f"|format(result.elapsed_ms / 1000) }}s</strong></p>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="panel">
+    <div class="result-heading">
+      <div>
+        <p class="eyebrow">Result</p>
+        <h2>{{ result.row_count }} row{% if result.row_count != 1 %}s{% endif %}</h2>
+        {% if result.elapsed_ms is not none %}
+          <p class="result-meta">Time taken: <strong>{{ "%.1f"|format(result.elapsed_ms / 1000) }}s</strong></p>
+        {% endif %}
+      </div>
+      <p class="explanation">{{ result.explanation }}</p>
+    </div>
+
+    {% if result.sql %}
+      <details open>
+        <summary>SQL Query</summary>
+        <pre><code>{{ result.sql }}</code></pre>
+      </details>
+    {% endif %}
+
+    {% if result.columns %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>{% for column in result.columns %}<th>{{ column }}</th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            {% for row in result.rows %}
+              <tr>{% for column in result.columns %}<td>{{ row.get(column, "") }}</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">The query returned no rows.</p>
+    {% endif %}
+  </div>
+{% endif %}

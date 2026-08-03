@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Retail PLM Text2SQL</title>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">Retail PLM · Semantic Layer</p>
+        <h1>Ask your product data</h1>
+        <p class="lede">Describe the data you need in plain language. The assistant will inspect the semantic model, generate read-only SQL, and show the result.</p>
+      </header>
+
+      <form class="query-form" hx-post="/query" hx-target="#result" hx-swap="innerHTML">
+        <label for="question">Question</label>
+        <textarea id="question" name="question" rows="4" placeholder="Show approved products with their style number and target cost" required></textarea>
+        <button type="submit">Run Text2SQL</button>
+      </form>
+
+      <section id="result" aria-live="polite">
+        {% include "partials/result.html" %}
+      </section>
+    </main>
+  </body>
+</html>

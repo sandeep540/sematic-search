@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Retail PLM Entity Relationship Model</title>
+  <desc id="desc">Entity relationship diagram showing seasons, products, color SKUs, vendors, and quote sheets.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .canvas { fill: #f8fafc; }
+      .title { font: 600 28px system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px system-ui, -apple-system, sans-serif; fill: #64748b; }
+      .entity { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; rx: 12; filter: url(#shadow); }
+      .entity-head { fill: #0f766e; }
+      .entity-head-alt { fill: #1d4ed8; }
+      .entity-head-warm { fill: #b45309; }
+      .entity-name { font: 600 20px system-ui, -apple-system, sans-serif; fill: #ffffff; }
+      .field { font: 400 15px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #334155; }
+      .key { font-weight: 600; fill: #0f172a; }
+      .rel { stroke: #64748b; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .cardinality { font: 600 14px system-ui, -apple-system, sans-serif; fill: #475569; }
+      .legend { font: 400 13px system-ui, -apple-system, sans-serif; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect class="canvas" width="1600" height="1000"/>
+  <text class="title" x="70" y="62">Retail PLM — Entity Relationship Model</text>
+  <text class="subtitle" x="70" y="91">PostgreSQL 18 schema · simple domain model</text>
+
+  <!-- Relationships behind entities -->
+  <path class="rel" d="M 360 310 C 455 310, 470 310, 560 310"/>
+  <text class="cardinality" x="378" y="292">1</text>
+  <text class="cardinality" x="528" y="292">many</text>
+
+  <path class="rel" d="M 790 515 C 790 590, 790 625, 790 705"/>
+  <text class="cardinality" x="806" y="548">1</text>
+  <text class="cardinality" x="806" y="686">many</text>
+
+  <path class="rel" d="M 1050 330 C 1125 330, 1150 330, 1220 330"/>
+  <text class="cardinality" x="1067" y="312">1</text>
+  <text class="cardinality" x="1190" y="312">many</text>
+
+  <path class="rel" d="M 1010 820 C 1100 820, 1130 820, 1220 820"/>
+  <text class="cardinality" x="1028" y="802">many</text>
+  <text class="cardinality" x="1189" y="802">1</text>
+
+  <!-- Season -->
+  <g transform="translate(80 150)">
+    <rect class="entity" width="280" height="320"/>
+    <rect class="entity-head" width="280" height="54" rx="12"/>
+    <rect class="entity-head" y="42" width="280" height="12"/>
+    <text class="entity-name" x="20" y="35">SEASONS</text>
+    <text class="field key" x="20" y="88">PK  id</text>
+    <text class="field" x="20" y="114">code  unique</text>
+    <text class="field" x="20" y="140">name</text>
+    <text class="field" x="20" y="166">season_year</text>
+    <text class="field" x="20" y="192">season_type</text>
+    <text class="field" x="20" y="218">description</text>
+    <text class="field" x="20" y="244">owner_name</text>
+    <text class="field" x="20" y="270">starts_on / ends_on</text>
+    <text class="field" x="20" y="296">status</text>
+  </g>
+
+  <!-- Product -->
+  <g transform="translate(560 150)">
+    <rect class="entity" width="490" height="365"/>
+    <rect class="entity-head-alt" width="490" height="54" rx="12"/>
+    <rect class="entity-head-alt" y="42" width="490" height="12"/>
+    <text class="entity-name" x="20" y="35">PRODUCTS</text>
+    <text class="field key" x="20" y="88">PK  id</text>
+    <text class="field key" x="20" y="114">FK  season_id → seasons.id</text>
+    <text class="field" x="20" y="140">style_number  unique per season</text>
+    <text class="field" x="20" y="166">name</text>
+    <text class="field" x="20" y="192">brand / category / gender</text>
+    <text class="field" x="20" y="218">description</text>
+    <text class="field" x="20" y="244">target_cost</text>
+    <text class="field" x="20" y="270">launch_date</text>
+    <text class="field" x="20" y="296">status</text>
+    <text class="field" x="20" y="322">created_at / updated_at</text>
+  </g>
+
+  <!-- Vendor -->
+  <g transform="translate(1220 150)">
+    <rect class="entity" width="300" height="300"/>
+    <rect class="entity-head-warm" width="300" height="54" rx="12"/>
+    <rect class="entity-head-warm" y="42" width="300" height="12"/>
+    <text class="entity-name" x="20" y="35">VENDORS</text>
+    <text class="field key" x="20" y="88">PK  id</text>
+    <text class="field" x="20" y="114">code  unique</text>
+    <text class="field" x="20" y="140">name</text>
+    <text class="field" x="20" y="166">contact_name</text>
+    <text class="field" x="20" y="192">email / phone</text>
+    <text class="field" x="20" y="218">address / country</text>
+    <text class="field" x="20" y="244">payment_terms</text>
+    <text class="field" x="20" y="270">status</text>
+  </g>
+
+  <!-- Color SKU -->
+  <g transform="translate(640 705)">
+    <rect class="entity" width="370" height="235"/>
+    <rect class="entity-head" width="370" height="54" rx="12"/>
+    <rect class="entity-head" y="42" width="370" height="12"/>
+    <text class="entity-name" x="20" y="35">COLOR_SKUS</text>
+    <text class="field key" x="20" y="88">PK  id</text>
+    <text class="field key" x="20" y="114">FK  product_id → products.id</text>
+    <text class="field" x="20" y="140">sku  unique</text>
+    <text class="field" x="20" y="166">color_code / color_name</text>
+    <text class="field" x="20" y="192">size_code / barcode</text>
+    <text class="field" x="20" y="218">material / status</text>
+  </g>
+
+  <!-- Quote Sheet -->
+  <g transform="translate(1220 705)">
+    <rect class="entity" width="300" height="235"/>
+    <rect class="entity-head-alt" width="300" height="54" rx="12"/>
+    <rect class="entity-head-alt" y="42" width="300" height="12"/>
+    <text class="entity-name" x="20" y="35">QUOTE_SHEETS</text>
+    <text class="field key" x="20" y="88">PK  id</text>
+    <text class="field key" x="20" y="114">FK  color_sku_id</text>
+    <text class="field key" x="20" y="140">FK  vendor_id</text>
+    <text class="field" x="20" y="166">quote_number  unique</text>
+    <text class="field" x="20" y="192">quoted_cost / currency</text>
+    <text class="field" x="20" y="218">MOQ / lead_time / status</text>
+  </g>
+
+  <text class="legend" x="80" y="970">PK = primary key · FK = foreign key · Relationship labels show approximate cardinality</text>
+</svg>

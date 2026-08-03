@@ -1,0 +1,64 @@
+entity_name: Color-SKU
+description: A sellable product variant representing a product in a specific color and size.
+physical_table: color_skus
+primary_key: id
+
+relationships:
+  - name: product
+    target_entity: Product
+    type: many_to_one
+    foreign_key: product_id
+    target_key: products.id
+    description: Each color-SKU belongs to one product style.
+  - name: quote_sheets
+    target_entity: QuoteSheet
+    type: one_to_many
+    foreign_key: quote_sheets.color_sku_id
+    target_key: color_skus.id
+    description: A color-SKU can receive quotes from multiple vendors.
+
+dimensions:
+  - name: sku
+    column: sku
+    type: string
+    description: Unique sellable stock keeping unit.
+  - name: color_code
+    column: color_code
+    type: string
+    description: Internal color code.
+  - name: color_name
+    column: color_name
+    type: string
+    description: Customer-facing color name.
+  - name: size_code
+    column: size_code
+    type: string
+    description: Size or fit code for the variant.
+  - name: barcode
+    column: barcode
+    type: string
+    description: Retail barcode for the sellable unit.
+  - name: material
+    column: material
+    type: string
+    description: Primary material or fabric composition.
+  - name: status
+    column: status
+    type: string
+    description: SKU lifecycle state.
+
+measures: []
+
+aliases:
+  - color sku
+  - colour sku
+  - sku
+  - variant
+  - colorway
+  - sellable sku
+
+business_glossary:
+  colorway: A product color option, usually represented by a color code and name.
+  sellable SKU: The lowest-level product identifier used for a specific variant.
+  barcode: Machine-readable identifier printed on the product or packaging.
+

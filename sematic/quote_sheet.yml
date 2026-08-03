@@ -1,0 +1,93 @@
+entity_name: QuoteSheet
+description: A vendor quotation for producing a specific color-SKU, including price, logistics, and commercial terms.
+physical_table: quote_sheets
+primary_key: id
+
+relationships:
+  - name: color_sku
+    target_entity: Color-SKU
+    type: many_to_one
+    foreign_key: color_sku_id
+    target_key: color_skus.id
+    description: Each quote sheet applies to one color-SKU.
+  - name: vendor
+    target_entity: Vendor
+    type: many_to_one
+    foreign_key: vendor_id
+    target_key: vendors.id
+    description: Each quote sheet is submitted by one vendor.
+
+dimensions:
+  - name: quote_number
+    column: quote_number
+    type: string
+    description: Unique quote sheet reference number.
+  - name: currency
+    column: currency
+    type: string
+    description: Three-letter currency code for the quoted cost.
+  - name: incoterm
+    column: incoterm
+    type: string
+    description: International commercial term defining delivery responsibility.
+  - name: payment_terms
+    column: payment_terms
+    type: string
+    description: Payment terms offered in the quote.
+  - name: valid_from
+    column: valid_from
+    type: date
+    description: Date from which the quote is valid.
+  - name: valid_until
+    column: valid_until
+    type: date
+    description: Date through which the quote is valid.
+  - name: status
+    column: status
+    type: string
+    description: Quote approval lifecycle state.
+  - name: notes
+    column: notes
+    type: string
+    description: Additional commercial or sourcing notes.
+
+measures:
+  - name: quoted_cost
+    column: quoted_cost
+    type: currency
+    aggregation: average
+    description: Vendor quoted production cost per unit.
+  - name: freight_cost
+    column: freight_cost
+    type: currency
+    aggregation: average
+    description: Quoted freight cost per unit or agreed quote basis.
+  - name: minimum_order_quantity
+    column: minimum_order_quantity
+    type: integer
+    aggregation: average
+    description: Minimum quantity accepted by the vendor for the quote.
+  - name: lead_time_days
+    column: lead_time_days
+    type: integer
+    aggregation: average
+    description: Expected production or delivery lead time in days.
+  - name: quote_count
+    expression: count(id)
+    type: integer
+    aggregation: count
+    description: Number of quote sheets.
+
+aliases:
+  - quote sheet
+  - quotation
+  - vendor quote
+  - cost sheet
+  - supplier quote
+
+business_glossary:
+  quoted cost: Unit cost proposed by a vendor.
+  MOQ: Minimum order quantity required by the vendor.
+  lead time: Number of days between order placement and expected delivery.
+  Incoterm: Standard trade term defining shipping responsibilities and cost ownership.
+  approved quote: Quote accepted for commercial or production use.

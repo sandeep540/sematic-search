@@ -1,0 +1,92 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: semantic-search-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-semantic_search}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./schema.sql:/schema.sql:ro
+      - ./scripts/init_schema.sh:/docker-entrypoint-initdb.d/001_init_schema.sh:ro
+      - ./seed_data.sql:/seed_data.sql:ro
+      - ./scripts/seed_data.sh:/docker-entrypoint-initdb.d/002_seed_data.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: semantic-search-pgadmin
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "True"
+      PGPASS_FILE: /pgadmin4/pgpass
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./pgadmin/pgpass:/pgadmin4/pgpass:ro
+
+  mcp-engine:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: semantic-search-mcp
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-semantic_search}
+      SEMANTIC_DIR: /app/sematic
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT_INTERNAL: 8000
+      MCP_MAX_ROWS: ${MCP_MAX_ROWS:-500}
+      LOGFIRE_TOKEN: ${LOGFIRE_TOKEN:-}
+      LOGFIRE_BASE_URL: ${LOGFIRE_BASE_URL:-https://logfire-us.pydantic.dev}
+      LOGFIRE_SERVICE_NAME: retail-plm-mcp
+    ports:
+      - "${MCP_PORT:-8000}:8000"
+    volumes:
+      - ./sematic:/app/sematic:ro
+
+  ui:
+    build:
+      context: .
+      dockerfile: ui/Dockerfile
+    container_name: semantic-search-ui
+    restart: unless-stopped
+    depends_on:
+      mcp-engine:
+        condition: service_started
+    env_file:
+      - path: ./ui/.env
+        required: false
+    environment:
+      MCP_SERVER_URL: ${MCP_SERVER_URL:-http://mcp-engine:8000/mcp}
+      UI_HOST: 0.0.0.0
+      UI_PORT: 5000
+      MCP_MAX_ROWS: ${MCP_MAX_ROWS:-500}
+      LOGFIRE_BASE_URL: ${LOGFIRE_BASE_URL:-https://logfire-us.pydantic.dev}
+      LOGFIRE_SERVICE_NAME: retail-plm-ui
+    ports:
+      - "${UI_PORT:-8080}:5000"
+
+volumes:
+  postgres_data:
+  pgadmin_data:
