@@ -14,7 +14,14 @@ Relationships: `seasons 1--many products 1--many color_skus`; `vendors 1--many q
 
 Semantic model definitions are in the [`sematic/`](/Users/sandeep/python/sematic-search/sematic) directory, with one YAML file per entity.
 
-Architecture overview: [retail-plm-architecture.svg](/Users/sandeep/python/sematic-search/retail-plm-architecture.svg)
+## Visual references
+
+- [Retail PLM ER model](retail-plm-er.svg)
+- [Retail PLM semantic-search architecture](retail-plm-architecture.svg)
+
+![Retail PLM ER model](retail-plm-er.svg)
+
+![Retail PLM semantic-search architecture](retail-plm-architecture.svg)
 
 ## Make commands
 
